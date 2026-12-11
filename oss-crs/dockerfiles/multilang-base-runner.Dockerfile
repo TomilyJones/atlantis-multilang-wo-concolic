@@ -7,7 +7,7 @@ RUN apt update && \
     apt install -y build-essential zlib1g-dev ninja-build ca-certificates gpg wget nlohmann-json3-dev lsb-release software-properties-common ripgrep
 
 # Install Cargo
-RUN curl https://sh.rustup.rs -sSf | bash -s -- -y --default-toolchain 1.87
+RUN curl https://sh.rustup.rs -sSf | bash -s -- -y --default-toolchain 1.88
 ENV PATH="/root/.cargo/bin:${PATH}"
 
 # Install Python 3.10 # deadsnakes ended support for ubuntu20.04
