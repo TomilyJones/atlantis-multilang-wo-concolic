@@ -787,7 +787,10 @@ def create_conf(cp, conf_path, answer_path_if_exist):
         ret = await util.async_run_cmd(["/bin/bash", "-c", cmd])
         try:
             return int(ret.stdout.decode("utf-8").split(" ")[0], 16)
-        except:
+        #except:
+        #    return None
+        except Exception as e:
+            print(f"get_key_addr failed: {e!r}", flush=True)
             return None
 
     async def llvm_symbolzer_based(name, harness):
